@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Húsvéti Tojás Színezés</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+        }
+
+        .content {
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .egg-section {
+            flex: 1;
+            min-width: 250px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        canvas {
+            border: 3px solid #667eea;
+            border-radius: 10px;
+            cursor: crosshair;
+            background: white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .colors-section {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .colors-title {
+            font-size: 1.2em;
+            color: #333;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .colors-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .color-btn {
+            width: 100%;
+            aspect-ratio: 1;
+            border: 3px solid #ddd;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .color-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .color-btn.active {
+            border-color: #333;
+            border-width: 4px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .size-section {
+            margin-top: 20px;
+        }
+
+        .size-label {
+            font-size: 1em;
+            color: #333;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .size-slider {
+            width: 100%;
+            cursor: pointer;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        button {
+            flex: 1;
+            padding: 12px 20px;
+            font-size: 1em;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .clear-btn {
+            background: #ff6b6b;
+            color: white;
+        }
+
+        .clear-btn:hover {
+            background: #ff5252;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.3);
+        }
+
+        .download-btn {
+            background: #51cf66;
+            color: white;
+        }
+
+        .download-btn:hover {
+            background: #37b24d;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(81, 207, 102, 0.3);
+        }
+
+        .size-value {
+            display: inline-block;
+            margin-left: 10px;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 1.8em;
+                margin-bottom: 20px;
+            }
+
+            .content {
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Húsvéti Tojás Színezés</h1>
+        <div class="content">
+            <div class="egg-section">
+                <canvas id="eggCanvas" width="300" height="400"></canvas>
+            </div>
+
+            <div class="colors-section">
+                <div class="colors-title">Válassz színt:</div>
+                <div class="colors-grid">
+                    <button class="color-btn active" style="background: #FF0000;" data-color="#FF0000" title="Piros"></button>
+                    <button class="color-btn" style="background: #FFA500;" data-color="#FFA500" title="Narancs"></button>
+                    <button class="color-btn" style="background: #FFFF00;" data-color="#FFFF00" title="Sárga"></button>
+                    <button class="color-btn" style="background: #00AA00;" data-color="#00AA00" title="Zöld"></button>
+                    <button class="color-btn" style="background: #0055FF;" data-color="#0055FF" title="Kék"></button>
+                    <button class="color-btn" style="background: #AA00FF;" data-color="#AA00FF" title="Lila"></button>
+                    <button class="color-btn" style="background: #FF69B4;" data-color="#FF69B4" title="Rózsaszín"></button>
+                    <button class="color-btn" style="background: #FFD700;" data-color="#FFD700" title="Arany"></button>
+                    <button class="color-btn" style="background: #00CED1;" data-color="#00CED1" title="Türkiz"></button>
+                </div>
+
+                <div class="size-section">
+                    <label class="size-label">
+                        Ecset mérete: <span class="size-value">5</span>px
+                    </label>
+                    <input type="range" class="size-slider" id="sizeSlider" min="1" max="50" value="5">
+                </div>
+
+                <div class="button-group">
+                    <button class="clear-btn" id="clearBtn">Törlés</button>
+                    <button class="download-btn" id="downloadBtn">Letöltés</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('eggCanvas');
+        const ctx = canvas.getContext('2d');
+        let isDrawing = false;
+        let currentColor = '#FF0000';
+        let brushSize = 5;
+
+        function drawEgg() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            ctx.save();
+            ctx.translate(canvas.width / 2, canvas.height / 2);
+            ctx.beginPath();
+            
+            for (let angle = 0; angle < Math.PI * 2; angle += 0.01) {
+                const x = Math.cos(angle) * 80 * (1 - Math.sin(angle) * 0.1);
+                const y = Math.sin(angle) * 140;
+                if (angle === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+            }
+            
+            ctx.fillStyle = 'white';
+            ctx.fill();
+            ctx.strokeStyle = '#ddd';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+            ctx.restore();
+        }
+
+        drawEgg();
+
+        document.querySelectorAll('.color-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.color-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentColor = btn.dataset.color;
+            });
+        });
+
+        document.getElementById('sizeSlider').addEventListener('input', (e) => {
+            brushSize = e.target.value;
+            document.querySelector('.size-value').textContent = brushSize;
+        });
+
+        canvas.addEventListener('mousedown', (e) => {
+            isDrawing = true;
+            const rect = canvas.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            
+            ctx.fillStyle = currentColor;
+            ctx.beginPath();
+            ctx.arc(x, y, brushSize / 2, 0, Math.PI * 2);
+            ctx.fill();
+        });
+
+        canvas.addEventListener('mousemove', (e) => {
+            if (!isDrawing) return;
+            
+            const rect = canvas.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            
+            ctx.fillStyle = currentColor;
+            ctx.beginPath();
+            ctx.arc(x, y, brushSize / 2, 0, Math.PI * 2);
+            ctx.fill();
+        });
+
+        canvas.addEventListener('mouseup', () => {
+            isDrawing = false;
+        });
+
+        canvas.addEventListener('mouseout', () => {
+            isDrawing = false;
+        });
+
+        document.getElementById('clearBtn').addEventListener('click', drawEgg);
+
+        document.getElementById('downloadBtn').addEventListener('click', () => {
+            const link = document.createElement('a');
+            link.href = canvas.toDataURL('image/png');
+            link.download = 'huszveti-tojasok.png';
+            link.click();
+        });
+    </script>
+</body>
+</html>
